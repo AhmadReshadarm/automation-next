@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { processExcel } from "../utils/api";
+import { processExcel, ImageMapping } from "../utils/api";
 
 interface Props {
   excelFile: File;
-  imageFilenames: string[];
+  imageMappings: ImageMapping[];
   onReset: () => void;
 }
 
 export default function ProcessStep({
   excelFile,
-  imageFilenames,
+  imageMappings,
   onReset,
 }: Props) {
   const [results, setResults] = useState<any[]>([]);
@@ -22,8 +22,7 @@ export default function ProcessStep({
     (async () => {
       setLoading(true);
       try {
-        // No category/tag/color params – backend does everything
-        const data = await processExcel(excelFile, imageFilenames);
+        const data = await processExcel(excelFile, imageMappings);
         setResults(data.results);
       } catch (e: any) {
         alert("Ошибка: " + e.message);
@@ -31,7 +30,7 @@ export default function ProcessStep({
       setLoading(false);
       setDone(true);
     })();
-  }, [excelFile, imageFilenames]);
+  }, [excelFile, imageMappings]);
 
   return (
     <div className="space-y-4">
